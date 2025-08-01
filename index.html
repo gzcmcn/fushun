@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美丽抚顺 - 煤都明珠，山水之城</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E5A32',     // 抚顺市树红松的绿色
+                        secondary: '#E67E22',   // 枫叶的橙红色
+                        accent: '#2980B9',      // 浑河水的蓝色
+                        dark: '#2C3E50',        // 煤炭的深色调
+                        light: '#ECF0F1'        // 背景色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['"Noto Serif SC"', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            }
+            .text-shadow-lg {
+                text-shadow: 0 4px 8px rgba(0,0,0,0.7);
+            }
+            .transition-transform {
+                transition-property: transform;
+                transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+                transition-duration: 300ms;
+            }
+            .scale-up-hover:hover {
+                transform: scale(1.03);
+            }
+            .parallax {
+                background-attachment: fixed;
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: cover;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light font-sans text-dark antialiased">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <i class="fa fa-tree text-white text-2xl"></i>
+                <span class="text-white font-serif font-bold text-xl md:text-2xl">美丽抚顺</span>
+            </a>
+            
+            <!-- 桌面导航 -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-white hover:text-secondary transition-colors duration-300">首页</a>
+                <a href="#scenery" class="text-white hover:text-secondary transition-colors duration-300">自然风光</a>
+                <a href="#culture" class="text-white hover:text-secondary transition-colors duration-300">历史文化</a>
+                <a href="#food" class="text-white hover:text-secondary transition-colors duration-300">特色美食</a>
+                <a href="#travel" class="text-white hover:text-secondary transition-colors duration-300">旅游指南</a>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menu-toggle" class="md:hidden text-white text-2xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </nav>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden bg-dark/95 backdrop-blur-sm">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#home" class="text-white hover:text-secondary transition-colors duration-300 py-2 border-b border-gray-700">首页</a>
+                <a href="#scenery" class="text-white hover:text-secondary transition-colors duration-300 py-2 border-b border-gray-700">自然风光</a>
+                <a href="#culture" class="text-white hover:text-secondary transition-colors duration-300 py-2 border-b border-gray-700">历史文化</a>
+                <a href="#food" class="text-white hover:text-secondary transition-colors duration-300 py-2 border-b border-gray-700">特色美食</a>
+                <a href="#travel" class="text-white hover:text-secondary transition-colors duration-300 py-2">旅游指南</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="slideshow relative h-full">
+                <div class="slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-100" style="background-image: url('https://picsum.photos/id/10/1920/1080?抚顺红海滩')"></div>
+                <div class="slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0" style="background-image: url('https://picsum.photos/id/29/1920/1080?抚顺战犯管理所')"></div>
+                <div class="slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0" style="background-image: url('https://picsum.photos/id/42/1920/1080?抚顺萨尔浒风景区')"></div>
+                <div class="slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0" style="background-image: url('https://picsum.photos/id/65/1920/1080?抚顺浑河')"></div>
+            </div>
+            <div class="absolute inset-0 bg-dark/40"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-[clamp(2.5rem,6vw,4.5rem)] font-serif font-bold text-white text-shadow-lg mb-6 leading-tight">
+                美丽抚顺<br>煤都明珠，山水之城
+            </h1>
+            <p class="text-[clamp(1rem,2vw,1.25rem)] text-white text-shadow max-w-2xl mx-auto mb-10">
+                探索这座拥有千年历史、山水相依的城市，感受工业文明与自然生态的完美融合
+            </p>
+            <a href="#scenery" class="inline-block bg-secondary hover:bg-secondary/90 text-white font-bold py-3 px-8 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                开始探索 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+        
+        <div class="absolute bottom-10 left-0 right-0 flex justify-center animate-bounce">
+            <a href="#about" class="text-white text-3xl">
+                <i class="fa fa-angle-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 关于抚顺 -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-serif font-bold text-dark mb-4">关于抚顺</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="https://picsum.photos/id/26/800/600?抚顺城市风光" alt="抚顺城市风光" class="rounded-lg shadow-xl w-full h-auto object-cover">
+                </div>
+                <div class="md:w-1/2">
+                    <h3 class="text-2xl font-bold mb-4 text-primary">煤都明珠，历史名城</h3>
+                    <p class="text-gray-700 mb-4 leading-relaxed">
+                        抚顺位于辽宁省东部，是一座拥有2000多年历史的文化名城，也是中国重要的工业基地，素有"煤都"之称。
+                    </p>
+                    <p class="text-gray-700 mb-4 leading-relaxed">
+                        这座城市山水相依，浑河穿城而过，周边群山环绕，拥有丰富的自然景观和人文遗产。从古代的高句丽遗址到近代的工业文明，从皇家寺庙到自然风光，抚顺展现出多元的城市魅力。
+                    </p>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        如今的抚顺，在保持工业根基的同时，正以崭新的面貌迎接八方来客，展示着这座城市的活力与美丽。
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+                        <div class="bg-light p-4 rounded-lg">
+                            <i class="fa fa-map-marker text-primary text-2xl mb-2"></i>
+                            <p class="font-bold">地理位置</p>
+                            <p class="text-sm text-gray-600">辽宁东部</p>
+                        </div>
+                        <div class="bg-light p-4 rounded-lg">
+                            <i class="fa fa-history text-primary text-2xl mb-2"></i>
+                            <p class="font-bold">历史</p>
+                            <p class="text-sm text-gray-600">2000多年</p>
+                        </div>
+                        <div class="bg-light p-4 rounded-lg">
+                            <i class="fa fa-tree text-primary text-2xl mb-2"></i>
+                            <p class="font-bold">特色</p>
+                            <p class="text-sm text-gray-600">山水之城</p>
+                        </div>
+                        <div class="bg-light p-4 rounded-lg">
+                            <i class="fa fa-industry text-primary text-2xl mb-2"></i>
+                            <p class="font-bold">美誉</p>
+                            <p class="text-sm text-gray-600">中国煤都</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 自然风光 -->
+    <section id="scenery" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-serif font-bold text-dark mb-4">自然风光</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">抚顺山川秀美，自然资源丰富，拥有众多国家级风景名胜区和自然保护区</p>
+                <div class="w-24 h-1 bg-primary mx-auto mt-4"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 萨尔浒风景区 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg transition-all duration-300 hover:shadow-xl scale-up-hover">
+                    <div class="h-60 overflow-hidden">
+                        <img src="https://picsum.photos/id/28/600/400?抚顺萨尔浒风景区" alt="萨尔浒风景区" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary">萨尔浒风景区</h3>
+                        <p class="text-gray-600 mb-4">
+                            萨尔浒风景区以著名的萨尔浒战役而闻名，景区内山清水秀，湖水荡漾，是集自然景观和历史遗迹于一体的旅游胜地。
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="fa fa-map-marker mr-1"></i> 抚顺市东洲区</span>
+                            <a href="#" class="text-secondary hover:text-secondary/80 font-medium">了解更多 <i class="fa fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 红海滩 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg transition-all duration-300 hover:shadow-xl scale-up-hover">
+                    <div class="h-60 overflow-hidden">
+                        <img src="https://picsum.photos/id/130/600/400?抚顺红海滩" alt="抚顺红海滩" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary">抚顺红海滩</h3>
+                        <p class="text-gray-600 mb-4">
+                            秋季的红海滩如红色地毯般铺展在湿地之上，与蓝色的天空形成鲜明对比，是摄影爱好者的天堂。
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="fa fa-map-marker mr-1"></i> 抚顺市望花区</span>
+                            <a href="#" class="text-secondary hover:text-secondary/80 font-medium">了解更多 <i class="fa fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 三块石国家森林公园 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg transition-all duration-300 hover:shadow-xl scale-up-hover">
+                    <div class="h-60 overflow-hidden">
+                        <img src="https://picsum.photos/id/15/600/400?三块石国家森林公园" alt="三块石国家森林公园" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary">三块石国家森林公园</h3>
+                        <p class="text-gray-600 mb-4">
+                            以三块并立的巨石而得名，公园内森林覆盖率高达92%，是天然的氧吧和避暑胜地，四季景色各异。
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="fa fa-map-marker mr-1"></i> 抚顺市抚顺县</span>
+                            <a href="#" class="text-secondary hover:text-secondary/80 font-medium">了解更多 <i class="fa fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 猴石国家森林公园 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg transition-all duration-300 hover:shadow-xl scale-up-hover">
+                    <div class="h-60 overflow-hidden">
+                        <img src="https://picsum.photos/id/29/600/400?猴石国家森林公园" alt="猴石国家森林公园" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary">猴石国家森林公园</h3>
+                        <p class="text-gray-600 mb-4">
+                            因园内一块酷似金猴的巨石而得名，这里奇石林立，瀑布成群，是探险和休闲的理想去处。
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="fa fa-map-marker mr-1"></i> 抚顺市新宾县</span>
+                            <a href="#" class="text-secondary hover:text-secondary/80 font-medium">了解更多 <i class="fa fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 浑河景观带 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg transition-all duration-300 hover:shadow-xl scale-up-hover">
+                    <div class="h-60 overflow-hidden">
+                        <img src="https://picsum.photos/id/42/600/400?浑河景观带" alt="浑河景观带" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary">浑河景观带</h3>
+                        <p class="text-gray-600 mb-4">
+                            浑河穿城而过，两岸风光秀丽，是市民休闲散步的好去处，夜晚灯光璀璨，景色更加迷人。
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="fa fa-map-marker mr-1"></i> 抚顺市城区</span>
+                            <a href="#" class="text-secondary hover:text-secondary/80 font-medium">了解更多 <i class="fa fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 筐子沟生态风景区 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg transition-all duration-300 hover:shadow-xl scale-up-hover">
+                    <div class="h-60 overflow-hidden">
+                        <img src="https://picsum.photos/id/137/600/400?筐子沟生态风景区" alt="筐子沟生态风景区" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary">筐子沟生态风景区</h3>
+                        <p class="text-gray-600 mb-4">
+                            保存完好的原生态景区，秋季枫叶如火，层林尽染，是抚顺观赏红叶的最佳地点之一。
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="fa fa-map-marker mr-1"></i> 抚顺市清原县</span>
+                            <a href="#" class="text-secondary hover:text-secondary/80 font-medium">了解更多 <i class="fa fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 历史文化 -->
+    <section id="culture" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-serif font-bold text-dark mb-4">历史文化</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">抚顺是一座历史悠久的城市，拥有丰富的文化遗产和独特的民俗风情</p>
+                <div class="w-24 h-1 bg-primary mx-auto mt-4"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+                <div class="order-2 lg:order-1">
+                    <h3 class="text-2xl font-bold mb-4 text-primary">抚顺战犯管理所</h3>
+                    <p class="text-gray-700 mb-4 leading-relaxed">
+                        抚顺战犯管理所是世界上唯一一所成功改造战争罪犯的场所，见证了新中国成立初期对战犯的教育改造历程。
+                    </p>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        这里曾经关押过伪满洲国皇帝溥仪等重要战犯，如今已成为爱国主义教育基地和历史见证，向人们展示着和平的珍贵。
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                            <span>世界文化遗产预备名录</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                            <span>全国重点文物保护单位</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                            <span>全国爱国主义教育示范基地</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="inline-block bg-primary hover:bg-primary/90 text-white font-bold py-2 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg">
+                        参观指南 <i class="fa fa-info-circle ml-1"></i>
+                    </a>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <img src="https://picsum.photos/id/1025/800/600?抚顺战犯管理所" alt="抚顺战犯管理所" class="rounded-lg shadow-xl w-full h-auto">
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://picsum.photos/id/1074/800/600?赫图阿拉城" alt="赫图阿拉城" class="rounded-lg shadow-xl w-full h-auto">
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-primary">赫图阿拉城</h3>
+                    <p class="text-gray-700 mb-4 leading-relaxed">
+                        赫图阿拉城是清王朝的发祥地，努尔哈赤曾在此建立后金政权，是满族文化的重要发源地之一。
+                    </p>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        古城保存了大量的满族建筑和文化遗迹，游客可以在这里体验满族传统习俗，感受后金时期的历史氛围。
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                            <span>全国重点文物保护单位</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                            <span>国家4A级旅游景区</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                            <span>满族文化重要发源地</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="inline-block bg-primary hover:bg-primary/90 text-white font-bold py-2 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg">
+                        探索古城 <i class="fa fa-map-signs ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特色美食 -->
+    <section id="food" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-serif font-bold text-dark mb-4">特色美食</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">抚顺美食融合了满族、朝鲜族等多民族特色，形成了独特的地方风味</p>
+                <div class="w-24 h-1 bg-primary mx-auto mt-4"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 麻辣拌 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl scale-up-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/292/400/300?抚顺麻辣拌" alt="抚顺麻辣拌" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-bold mb-2 text-primary">抚顺麻辣拌</h3>
+                        <p class="text-gray-600 text-sm">
+                            抚顺最具代表性的小吃，将各种蔬菜、豆制品煮熟后拌以特制酱料，麻辣鲜香，回味无穷。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 满族八碟八碗 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl scale-up-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/431/400/300?满族八碟八碗" alt="满族八碟八碗" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-bold mb-2 text-primary">满族八碟八碗</h3>
+                        <p class="text-gray-600 text-sm">
+                            满族传统宴席，八碟为凉菜，八碗为热菜，荤素搭配，体现了满族饮食文化的特色。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 酸汤子 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl scale-up-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/225/400/300?酸汤子" alt="酸汤子" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-bold mb-2 text-primary">酸汤子</h3>
+                        <p class="text-gray-600 text-sm">
+                            满族传统面食，用玉米发酵后制成，口感滑嫩，酸香可口，是抚顺地区的特色主食。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 朝鲜族冷面 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl scale-up-hover">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/488/400/300?朝鲜族冷面" alt="朝鲜族冷面" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-bold mb-2 text-primary">朝鲜族冷面</h3>
+                        <p class="text-gray-600 text-sm">
+                            受朝鲜族文化影响的特色美食，面条筋道，汤料清凉，酸甜可口，夏日食用尤为爽口。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 旅游指南 -->
+    <section id="travel" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-serif font-bold text-dark mb-4">旅游指南</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">为您的抚顺之行提供实用信息，让您的旅程更加顺畅愉快</p>
+                <div class="w-24 h-1 bg-primary mx-auto mt-4"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2">
+                    <div class="bg-gray-50 rounded-xl p-6 shadow-md">
+                        <h3 class="text-xl font-bold mb-6 text-primary flex items-center">
+                            <i class="fa fa-map-o mr-2"></i> 推荐旅游路线
+                        </h3>
+                        
+                        <div class="space-y-8">
+                            <!-- 一日游 -->
+                            <div>
+                                <h4 class="font-bold text-lg mb-3 border-l-4 border-secondary pl-3">一日游路线</h4>
+                                <ul class="space-y-2 pl-5">
+                                    <li class="flex">
+                                        <span class="text-secondary font-medium mr-2">08:00-10:30</span>
+                                        <span>参观抚顺战犯管理所，了解历史</span>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="text-secondary font-medium mr-2">10:30-12:00</span>
+                                        <span>游览高尔山公园，俯瞰城市全景</span>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="text-secondary font-medium mr-2">12:00-13:30</span>
+                                        <span>品尝抚顺特色美食-麻辣拌</span>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="text-secondary font-medium mr-2">13:30-16:30</span>
+                                        <span>漫步浑河景观带，欣赏城市风光</span>
+                                    </li>
+                                    <li class="flex">
+                                        <span class="text-secondary font-medium mr-2">16:30-18:30</span>
+                                        <span>参观抚顺煤矿博物馆，了解煤都历史</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <!-- 三日游 -->
+                            <div>
+                                <h4 class="font-bold text-lg mb-3 border-l-4 border-secondary pl-3">三日游路线</h4>
+                                <div class="space-y-4">
+                                    <div>
+                                        <p class="font-medium">第一天：市区历史文化游</p>
+                                        <ul class="space-y-1 pl-8 text-gray-600">
+                                            <li>抚顺战犯管理所 → 高尔山公园 → 浑河景观带</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">第二天：自然风光游</p>
+                                        <ul class="space-y-1 pl-8 text-gray-600">
+                                            <li>萨尔浒风景区 → 三块石国家森林公园</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">第三天：满族文化体验游</p>
+                                        <ul class="space-y-1 pl-8 text-gray-600">
+                                            <li>赫图阿拉城 → 清永陵 → 满族民俗村</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-8">
+                    <!-- 最佳旅游时间 -->
+                    <div class="bg-gray-50 rounded-xl p-6 shadow-md">
+                        <h3 class="text-xl font-bold mb-4 text-primary flex items-center">
+                            <i class="fa fa-calendar mr-2"></i> 最佳旅游时间
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex items-start">
+                                <div class="bg-secondary/20 p-2 rounded-full mr-3">
+                                    <i class="fa fa-sun-o text-secondary"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium">夏季（6-8月）</p>
+                                    <p class="text-sm text-gray-600">气候凉爽，适合避暑和自然景观游览</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-secondary/20 p-2 rounded-full mr-3">
+                                    <i class="fa fa-leaf text-secondary"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium">秋季（9-10月）</p>
+                                    <p class="text-sm text-gray-600">枫叶红遍山林，是观赏红叶的最佳时节</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 交通信息 -->
+                    <div class="bg-gray-50 rounded-xl p-6 shadow-md">
+                        <h3 class="text-xl font-bold mb-4 text-primary flex items-center">
+                            <i class="fa fa-bus mr-2"></i> 交通信息
+                        </h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fa fa-train text-primary mt-1 mr-2"></i>
+                                <div>
+                                    <p class="font-medium">铁路</p>
+                                    <p class="text-sm text-gray-600">抚顺北站有直达沈阳、长春等城市的列车</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-car text-primary mt-1 mr-2"></i>
+                                <div>
+                                    <p class="font-medium">公路</p>
+                                    <p class="text-sm text-gray-600">沈吉高速、抚通高速等多条高速贯穿全境</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-plane text-primary mt-1 mr-2"></i>
+                                <div>
+                                    <p class="font-medium">航空</p>
+                                    <p class="text-sm text-gray-600">距沈阳桃仙国际机场约50公里</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- 联系我们 -->
+                    <div class="bg-primary rounded-xl p-6 text-white shadow-md">
+                        <h3 class="text-xl font-bold mb-4 flex items-center">
+                            <i class="fa fa-phone mr-2"></i> 旅游咨询
+                        </h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center">
+                                <i class="fa fa-phone-square mr-2"></i>
+                                <span>024-12345678</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fa fa-envelope mr-2"></i>
+                                <span>1169621270@qq.com</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fa fa-clock-o mr-2"></i>
+                                <span>工作时间: 9:00-17:00</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 图片画廊 -->
+    <section class="py-16 bg-dark text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-serif font-bold mb-4">抚顺美景画廊</h2>
+                <p class="text-gray-300 max-w-2xl mx-auto">欣赏抚顺的美丽瞬间，感受这座城市的独特魅力</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                <div class="overflow-hidden">
+                    <img src="https://picsum.photos/id/110/500/500?抚顺风景1" alt="抚顺风景" class="w-full h-48 object-cover transition-transform duration-500 hover:scale-125">
+                </div>
+                <div class="overflow-hidden">
+                    <img src="https://picsum.photos/id/119/500/500?抚顺风景2" alt="抚顺风景" class="w-full h-48 object-cover transition-transform duration-500 hover:scale-125">
+                </div>
+                <div class="overflow-hidden">
+                    <img src="https://picsum.photos/id/131/500/500?抚顺风景3" alt="抚顺风景" class="w-full h-48 object-cover transition-transform duration-500 hover:scale-125">
+                </div>
+                <div class="overflow-hidden">
+                    <img src="https://picsum.photos/id/142/500/500?抚顺风景4" alt="抚顺风景" class="w-full h-48 object-cover transition-transform duration-500 hover:scale-125">
+                </div>
+                <div class="overflow-hidden">
+                    <img src="https://picsum.photos/id/155/500/500?抚顺风景5" alt="抚顺风景" class="w-full h-48 object-cover transition-transform duration-500 hover:scale-125">
+                </div>
+                <div class="overflow-hidden">
+                    <img src="https://picsum.photos/id/164/500/500?抚顺风景6" alt="抚顺风景" class="w-full h-48 object-cover transition-transform duration-500 hover:scale-125">
+                </div>
+                <div class="overflow-hidden">
+                    <img src="https://picsum.photos/id/177/500/500?抚顺风景7" alt="抚顺风景" class="w-full h-48 object-cover transition-transform duration-500 hover:scale-125">
+                </div>
+                <div class="overflow-hidden">
+                    <img src="https://picsum.photos/id/188/500/500?抚顺风景8" alt="抚顺风景" class="w-full h-48 object-cover transition-transform duration-500 hover:scale-125">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark py-12 text-gray-300">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-white text-lg font-bold mb-4 flex items-center">
+                        <i class="fa fa-tree mr-2"></i> 美丽抚顺
+                    </h3>
+                    <p class="mb-4">
+                        抚顺，一座历史悠久、风景秀丽的城市，欢迎您来探索她的美丽与魅力。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">
+                            <i class="fa fa-wechat text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">
+                            <i class="fa fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors duration-300">
+                            <i class="fa fa-youtube-play text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-white text-lg font-bold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="hover:text-white transition-colors duration-300">首页</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors duration-300">关于抚顺</a></li>
+                        <li><a href="#scenery" class="hover:text-white transition-colors duration-300">自然风光</a></li>
+                        <li><a href="#culture" class="hover:text-white transition-colors duration-300">历史文化</a></li>
+                        <li><a href="#food" class="hover:text-white transition-colors duration-300">特色美食</a></li>
+                        <li><a href="#travel" class="hover:text-white transition-colors duration-300">旅游指南</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-white text-lg font-bold mb-4">旅游资源</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition-colors duration-300">景区门票</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-300">酒店预订</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-300">旅游线路</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-300">交通指南</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-300">旅游攻略</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-300">常见问题</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-white text-lg font-bold mb-4">联系我们</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker mt-1 mr-3 text-secondary"></i>
+                            <span>黯燃网络科技工作室</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone mr-3 text-secondary"></i>
+                            <span>18841325800</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope mr-3 text-secondary"></i>
+                            <span>1169621270@qq.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-8 text-center text-sm">
+                <p>&copy; 2025 孟庆航 - 版权所有 | 不满18周岁不允许备案</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary hover:bg-primary/90 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 opacity-0 invisible">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                navbar.classList.add('bg-dark/95', 'backdrop-blur-sm', 'shadow-md');
+                navbar.classList.remove('bg-transparent');
+                
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                navbar.classList.remove('bg-dark/95', 'backdrop-blur-sm', 'shadow-md');
+                navbar.classList.add('bg-transparent');
+                
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        // 移动端菜单
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuToggle.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动菜单（如果打开）
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    const icon = menuToggle.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 返回顶部
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 轮播图
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+        
+        function showSlide(index) {
+            slides.forEach(slide => {
+                slide.classList.add('opacity-0');
+                slide.classList.remove('opacity-100');
+            });
+            
+            slides[index].classList.remove('opacity-0');
+            slides[index].classList.add('opacity-100');
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+        
+        // 每5秒切换一次幻灯片
+        setInterval(nextSlide, 5000);
+    </script>
+</body>
+</html>
